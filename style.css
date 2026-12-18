@@ -1,0 +1,122 @@
+:root {
+  --cream: #FFF8E7;
+  --card: #FFFFFF;
+  --ink: #2B2D42;
+  --muted: #6B6D80;
+  --pink: #D94C7A;
+  --yellow: #FFD23F;
+  --line: #F1E6C8;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "Nunito", system-ui, sans-serif;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 56px 20px 32px;
+}
+
+header { text-align: center; margin-bottom: 36px; }
+
+h1 {
+  font-family: "Fredoka", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 2.6rem;
+  line-height: 1.1;
+  margin: 0 0 14px;
+  display: inline-block;
+  background: linear-gradient(transparent 62%, var(--yellow) 62%, var(--yellow) 90%, transparent 90%);
+  padding: 0 4px;
+}
+
+.intro {
+  margin: 0 auto;
+  max-width: 34ch;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.links { display: flex; flex-direction: column; gap: 14px; }
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 3px 0 var(--line);
+  transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+
+.card:hover, .card:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--pink);
+  box-shadow: 0 5px 0 var(--pink);
+  outline: none;
+}
+
+.card:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--pink); }
+
+.icon {
+  flex: 0 0 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+}
+
+.icon svg { width: 28px; height: 28px; fill: #FFFFFF; }
+
+.icon-github { background: #24292F; }
+.icon-itch { background: #FA5C5C; }
+.icon-itch svg { width: 30px; }
+.icon-linkedin { background: #0A66C2; }
+
+.text { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+.name {
+  font-family: "Fredoka", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.desc { font-size: .95rem; color: var(--muted); }
+
+.arrow {
+  font-size: 1.4rem;
+  color: var(--pink);
+  font-weight: 700;
+}
+
+footer {
+  margin-top: 40px;
+  text-align: center;
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+@media (min-width: 720px) {
+  main { padding-top: 96px; }
+  h1 { font-size: 3.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+}
